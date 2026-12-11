@@ -13,7 +13,7 @@ Built during my AI Engineering internship at e& (Etisalat), June–August 2026.
 - **Intent routing:** an LLM classifier separates casual chat from real product questions, so greetings get a friendly reply instead of a document search
 - **Answer rating:** every reply has 👍 / 👎 buttons; each rating is logged to `feedback.csv` with the question, answer, category and timestamp for evaluating answer quality
 - **Input guardrails:** blocks empty messages, limits input to 500 characters, and rate-limits each session (5 messages per 30 seconds)
-- **Containerised deployment:** Dockerised and deployed on Railway
+- **Containerised:** packaged as a Docker image, so it runs the same way on any machine
 
 ## Architecture
 
@@ -49,7 +49,7 @@ Intent classifier (LLM)
 | Embeddings | FastEmbed – `paraphrase-multilingual-MiniLM-L12-v2` |
 | Vector database | ChromaDB |
 | Interface | Chainlit |
-| Deployment | Docker, Railway |
+| Containerisation | Docker |
 
 ## Project Structure
 
@@ -85,6 +85,15 @@ Intent classifier (LLM)
    ```
 
 The vector store is already included. To rebuild it after changing the knowledge base, run `fastembed.ipynb`. Ratings are saved to `feedback.csv` in the project folder.
+
+### With Docker
+
+```
+docker build -t rag-chatbot .
+docker run -p 8000:8000 --env-file .env rag-chatbot
+```
+
+This uses the same `.env` file from step 3. Then open http://localhost:8000.
 
 ## Documentation
 
